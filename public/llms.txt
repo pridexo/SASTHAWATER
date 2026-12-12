@@ -1,0 +1,32 @@
+# Sastha Water Technology
+
+> Treat · Recover · Reuse — Industrial water and wastewater treatment systems engineered in Coimbatore & Tiruppur, Tamil Nadu, serving industries across India.
+
+## Company Overview
+- **Name**: Sastha Water Technology (associated supply division: Sri Sastha Traders)
+- **Headquarters (Coimbatore HQ)**: SF.No : 255, Chinnavedampatti, Nallu Kavalai Thottam, Coimbatore – 641006, Tamil Nadu, India
+- **Tiruppur Office & Supply Centre**: SF No. 668/10A & 668/9B, Surya Nagar 1st Street, Sundamedu, Murugampalayam, Tiruppur – 641605, Tamil Nadu, India
+- **GSTIN**: 33BVQPS2659D1Z9
+- **Phone / WhatsApp**: +91 98436 08688
+- **Email**: info@sasthawater.co.in
+- **Website**: https://sasthawater.co.in/
+
+## Signature Product
+- [Sludge Dewatering Machine (SSDW Series)](https://sasthawater.co.in/multi-disc-screw-press): Stainless-steel screw press dewatering machine (SSDW 150 to SSDW 404, 4–640 kg/h dry sludge capacity, 0.4–7.5 kW total power, >95% biological sludge recovery, minimum 20% dry solid content, 0.1–0.2 MPa low-pressure flushing).
+
+## Core Treatment Systems
+- [ETP — Effluent Treatment Plant](https://sasthawater.co.in/solutions/etp): 15 KLD to 2,500+ KLD physico-chemical and biological systems for dyeing, food, and process effluent.
+- [STP — Industrial Sewage Treatment Plant](https://sasthawater.co.in/solutions/stp): 25 KLD to 1,000+ KLD MBBR/SBR/MBR systems for site reuse.
+- [MBR — Membrane Bioreactor](https://sasthawater.co.in/solutions/mbr): High-MLSS biological digestion with submerged ultrafiltration membranes.
+- [RO — Reverse Osmosis](https://sasthawater.co.in/solutions/ro): High-recovery (75–85% indicative) industrial desalination for soft process water reuse.
+- [MEE — Multiple Effect Evaporator](https://sasthawater.co.in/solutions/mee): Cascaded vacuum thermal evaporation for high-TDS brine concentration.
+- [ATFD — Agitated Thin Film Dryer](https://sasthawater.co.in/solutions/atfd): Steam-jacketed rotary drying of evaporator slurry into dry solid salts.
+- [UF / MF — Ultrafiltration & Microfiltration](https://sasthawater.co.in/solutions/uf): SDI < 3 pretreatment before RO.
+- [Compact MBR](https://sasthawater.co.in/solutions/compact-mbr): Skid-mounted plug-and-play MBR packages (10–150 KLD).
+- [ZLD — Zero Liquid Discharge](https://sasthawater.co.in/solutions/zld): Closed-loop ETP + RO + MEE + ATFD recovery systems.
+
+## Services & Supplies
+- [Operations & Maintenance (O&M)](https://sasthawater.co.in/services/operations-maintenance)
+- [Annual Maintenance Contract (AMC)](https://sasthawater.co.in/services/annual-maintenance-contract)
+- [Sludge Dewatering & Plant Upgrades](https://sasthawater.co.in/services/sludge-dewatering-equipment)
+- [Treatment Chemicals, Spares & Consumables](https://sasthawater.co.in/services/spares-consumables-chemicals): PAC coagulants, cationic/anionic polyelectrolytes, RO antiscalants, membranes, filter press cloths & dosing spares.

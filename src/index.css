@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-canvas: #f7fafd;
+  --color-body: #3e4e63;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0%);
+  }
+  to {
+    transform: translate(-50%);
+  }
+}
+
+@keyframes waveUpEnter {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(-8%);
+  }
+}
+
+@keyframes waveUpExit {
+  0% {
+    transform: translateY(-8%);
+  }
+  100% {
+    transform: translateY(-118%);
+  }
+}
+
+@keyframes logoFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.animate-wave-enter {
+  will-change: transform;
+  animation: waveUpEnter 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wave-exit {
+  will-change: transform;
+  animation: waveUpExit 0.52s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-logo-in {
+  animation: logoFadeIn 0.24s ease-out 0.14s both;
+}
+
+.animate-logo-out {
+  animation: logoFadeOut 0.18s ease-in both;
+}
+
+@keyframes drawCurve {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-draw-curve {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawCurve 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (min-width: 768px) {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
