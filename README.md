@@ -1,1 +1,1 @@
-# SASTHAWATER
+# sastha-water-technology
