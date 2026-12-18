@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from 'react'
-import { ArrowRight, ChevronDown, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, PhoneCall, X } from 'lucide-react'
 import { SOLUTIONS, SERVICES } from '../data/siteData'
 
 const DROPDOWN_SOLUTION_SLUGS = ['etp', 'stp', 'mbr', 'ro', 'mee', 'atfd', 'zld']
@@ -32,8 +32,8 @@ function mixColor(a, b, t) {
   return `rgb(${r},${g},${bl})`
 }
 
-const INACTIVE_RGB = [62, 78, 99] // #3E4E63
-const ACTIVE_RGB = [9, 38, 104] // #092668
+const INACTIVE_RGB = [82, 82, 91] // #52525B
+const ACTIVE_RGB = [17, 17, 17] // #111111
 
 const DOT_SIZE = 9
 const DOT_GAP = 7
@@ -264,7 +264,7 @@ export default function Navbar({ currentPath, onNavigate }) {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-40 w-full bg-[#EBF5FA]/95 backdrop-blur-md border-b border-[#C8DAEC] shadow-xs"
+      className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-black/10 shadow-xs"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 sm:gap-6">
         <a
@@ -278,17 +278,17 @@ export default function Navbar({ currentPath, onNavigate }) {
             className="h-11 sm:h-13 w-auto object-contain shrink-0"
           />
           <div className="flex flex-col leading-none min-w-0">
-            <span className="font-display text-base sm:text-xl font-bold uppercase tracking-[0.04em] text-[#092668] truncate">
+            <span className="font-display text-base sm:text-xl font-extrabold uppercase tracking-[0.04em] text-[#111111] truncate">
               Sastha
             </span>
-            <span className="font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1F6F9B] mt-0.5 truncate">
+            <span className="font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0891B2] mt-0.5 truncate">
               Water Technology
             </span>
           </div>
         </a>
 
-        {/* Right-aligned Nav + CTA group */}
-        <div className="hidden lg:flex items-center gap-6">
+        {/* Right-aligned Nav + Call & Quote CTA group */}
+        <div className="hidden lg:flex items-center gap-4">
         {/* Desktop Navigation with Bouncing Dot Tabs */}
         <nav
           ref={barRef}
@@ -334,7 +334,7 @@ export default function Navbar({ currentPath, onNavigate }) {
                     }}
                     aria-expanded={openMenu === item.dropdown}
                     className={`inline-flex items-center gap-1 py-1.5 whitespace-nowrap cursor-pointer transition-none ${
-                      activeIdx === i ? 'font-semibold text-[#092668]' : 'text-[#3E4E63]'
+                      activeIdx === i ? 'font-semibold text-[#0891B2]' : 'text-[#3E5F6B]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -352,7 +352,7 @@ export default function Navbar({ currentPath, onNavigate }) {
                     href={item.path}
                     onClick={(e) => handleLink(e, item.path, i)}
                     className={`py-1.5 whitespace-nowrap cursor-pointer ${
-                      activeIdx === i ? 'font-semibold text-[#092668]' : 'text-[#3E4E63]'
+                      activeIdx === i ? 'font-semibold text-[#0891B2]' : 'text-[#3E5F6B]'
                     }`}
                   >
                     {item.label}
@@ -376,6 +376,16 @@ export default function Navbar({ currentPath, onNavigate }) {
                       <span className="truncate">Sludge Dewatering Machine</span>
                       <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#407816] text-white shrink-0">
                         SSDW
+                      </span>
+                    </a>
+                    <a
+                      href="/dissolved-air-flotation"
+                      onClick={(e) => handleLink(e, '/dissolved-air-flotation', 1)}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 mt-1 rounded-2xl text-sm font-semibold text-[#092668] bg-[#EEF5FB] hover:bg-[#DCE9F7] transition-colors"
+                    >
+                      <span className="truncate">Dissolved Air Flotation</span>
+                      <span className="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#1F6F9B] text-white shrink-0">
+                        DAF
                       </span>
                     </a>
                     <div className="my-1.5 border-t border-[#DCE5EE]" />
@@ -433,7 +443,7 @@ export default function Navbar({ currentPath, onNavigate }) {
               width: DOT_SIZE,
               height: DOT_SIZE,
               borderRadius: '50%',
-              background: '#407816',
+              background: '#0891B2',
               pointerEvents: 'none',
               willChange: 'transform',
               transformOrigin: '50% 50%',
@@ -441,14 +451,23 @@ export default function Navbar({ currentPath, onNavigate }) {
           />
         </nav>
 
-        <a
-          href="/contact"
-          onClick={(e) => handleLink(e, '/contact', 4)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#092668] hover:bg-[#061B4B] shadow-sm hover:shadow-md transition-all shrink-0"
-        >
-          <span>Get a Quote</span>
-          <ArrowRight className="w-4 h-4" />
-        </a>
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href="tel:+919843608688"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold text-[#0891B2] bg-[#E6F6F8] hover:bg-[#0891B2] hover:text-white transition-all shrink-0"
+          >
+            <PhoneCall className="w-3.5 h-3.5" />
+            <span>Call</span>
+          </a>
+          <a
+            href="/contact"
+            onClick={(e) => handleLink(e, '/contact', 4)}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] shadow-sm hover:shadow-md transition-all shrink-0"
+          >
+            <span>Get a Quote</span>
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
         </div>
 
         <button
@@ -470,31 +489,49 @@ export default function Navbar({ currentPath, onNavigate }) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#DCE5EE] bg-white px-5 py-5 space-y-4">
-          <div className="flex flex-col space-y-2.5 text-sm font-medium text-[#3E4E63]">
-            <a href="/" onClick={(e) => handleLink(e, '/', 0)} className="py-1.5 text-[#092668] font-semibold">
-              Home
+        <div className="lg:hidden border-t border-[#DCE5EE] bg-white px-5 py-6 space-y-4">
+          <div className="flex flex-col items-center space-y-2 text-base font-medium text-[#3E4E63]">
+            {[
+              { label: 'Home', path: '/', idx: 0 },
+              { label: 'Solutions', path: '/solutions', idx: 1 },
+              { label: 'Services', path: '/services', idx: 2 },
+              { label: 'About', path: '/about', idx: 3 },
+              { label: 'Contact', path: '/contact', idx: 4 },
+            ].map((item) => {
+              const isCurrent = activeIdx === item.idx
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => handleLink(e, item.path, item.idx)}
+                  className={`w-full max-w-xs min-h-[44px] flex items-center justify-center text-center py-2.5 px-5 rounded-full transition-all duration-150 active:scale-95 active:bg-[#0891B2] active:text-white ${
+                    isCurrent
+                      ? 'bg-[#0891B2] text-white font-semibold shadow-sm'
+                      : 'text-[#0F2A33] hover:bg-[#E0F7FA]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+          </div>
+          <div className="flex flex-col items-center gap-2.5 pt-1">
+            <a
+              href="tel:+919843608688"
+              className="inline-flex w-full max-w-xs min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-[#0891B2] bg-[#E6F6F8] hover:bg-[#0891B2] hover:text-white active:scale-95 transition-all duration-150"
+            >
+              <PhoneCall className="w-4 h-4" />
+              <span>Call +91 98436 08688</span>
             </a>
-            <a href="/solutions" onClick={(e) => handleLink(e, '/solutions', 1)} className="py-1.5 hover:text-[#092668]">
-              Solutions (ETP, STP, MBR, RO, MEE, ATFD, ZLD)
-            </a>
-            <a href="/services" onClick={(e) => handleLink(e, '/services', 2)} className="py-1.5 hover:text-[#092668]">
-              Services (O&amp;M, AMC, Upgrades, Chemicals)
-            </a>
-            <a href="/about" onClick={(e) => handleLink(e, '/about', 3)} className="py-1.5 hover:text-[#092668]">
-              About
-            </a>
-            <a href="/contact" onClick={(e) => handleLink(e, '/contact', 4)} className="py-1.5 hover:text-[#092668]">
-              Contact
+            <a
+              href="/contact"
+              onClick={(e) => handleLink(e, '/contact', 4)}
+              className="inline-flex w-full max-w-xs min-h-[48px] items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] active:scale-95 transition-all duration-150 shadow-sm"
+            >
+              <span>Get a Quote</span>
+              <ArrowRight className="w-4 h-4" />
             </a>
           </div>
-          <a
-            href="/contact"
-            onClick={(e) => handleLink(e, '/contact', 4)}
-            className="inline-flex w-full items-center justify-center px-5 py-3 rounded-full text-sm font-semibold text-white bg-[#092668] hover:bg-[#061B4B] shadow-sm"
-          >
-            Get a Quote
-          </a>
         </div>
       )}
     </header>

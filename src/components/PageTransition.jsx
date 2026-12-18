@@ -18,7 +18,7 @@ export default function PageTransition({ phase }) {
       >
         <path
           d="M0,120 Q720,0 1440,120 L1440,1020 L0,1020 Z"
-          fill="#407816"
+          fill="#16A34A"
         />
       </svg>
 
@@ -32,7 +32,7 @@ export default function PageTransition({ phase }) {
       >
         <path
           d="M0,100 Q720,10 1440,100 L1440,1020 L0,1020 Z"
-          fill="#1F6F9B"
+          fill="#0891B2"
         />
       </svg>
 
@@ -46,7 +46,7 @@ export default function PageTransition({ phase }) {
       >
         <path
           d="M0,80 Q720,20 1440,80 L1440,1020 L0,1020 Z"
-          fill="#061B4B"
+          fill="#1C1F22"
         />
       </svg>
 
@@ -58,11 +58,11 @@ export default function PageTransition({ phase }) {
         <div className="relative flex items-center justify-center">
           <div
             aria-hidden="true"
-            className="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-[#A7CBF0]/25 blur-2xl"
+            className="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-[#67E8F9]/30 blur-2xl"
           />
           <img
             alt="Sastha Water Technology"
-            className="relative w-32 h-32 sm:w-44 sm:h-44 object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
+            className="relative w-32 h-32 sm:w-44 sm:h-44 object-contain drop-shadow-[0_12px_32px_rgba(8,145,178,0.22)]"
             src="/logo.png"
           />
         </div>

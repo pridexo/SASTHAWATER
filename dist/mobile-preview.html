@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile Preview Studio | Sastha Water Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at 20% 10%, #262b30 0%, #1c1f22 65%, #111315 100%);
+        color: #ffffff;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 14px 28px;
+        gap: 14px;
+        transition: background 0.3s ease;
+      }
+      body.light-studio {
+        background: radial-gradient(circle at 20% 10%, #ffffff 0%, #e6f6f8 65%, #cffafe 100%);
+        color: #111111;
+      }
+      .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: rgba(28, 31, 34, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(14px);
+        padding: 8px 14px;
+        border-radius: 999px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+      }
+      body.light-studio .top-bar {
+        background: rgba(255, 255, 255, 0.96);
+        border-color: #67e8f9;
+        box-shadow: 0 10px 28px rgba(8, 145, 178, 0.15);
+      }
+      .badge {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #0891b2;
+        padding: 0 8px;
+      }
+      body.light-studio .badge {
+        color: #0891b2;
+      }
+      .btn {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 7px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      body.light-studio .btn {
+        border-color: #cbebf2;
+        background: #ffffff;
+        color: #0f2a33;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn.active {
+        background: #16a34a;
+        border-color: #16a34a;
+        color: #ffffff;
+      }
+      body.light-studio .btn.active {
+        background: #0891b2;
+        border-color: #0891b2;
+        color: #ffffff;
+      }
+      .divider {
+        width: 1px;
+        height: 18px;
+        background: #cbebf2;
+      }
+      body.light-studio .divider {
+        background: #cbebf2;
+      }
+      .phone-shell {
+        position: relative;
+        width: 414px;
+        max-width: 100%;
+        height: 874px;
+        padding: 12px;
+        border-radius: 50px;
+        background: linear-gradient(145deg, #2a2f34, #14171a);
+        box-shadow:
+          0 28px 65px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: width 0.25s ease, height 0.25s ease;
+      }
+      .phone-shell.android {
+        width: 384px;
+        height: 824px;
+        border-radius: 40px;
+      }
+      .notch {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 108px;
+        height: 24px;
+        background: #040b10;
+        border-radius: 999px;
+        z-index: 10;
+        pointer-events: none;
+      }
+      .screen-wrap {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 38px;
+        overflow: hidden;
+        background: #f4fafc;
+        display: flex;
+        flex-direction: column;
+      }
+      .phone-shell.android .screen-wrap {
+        border-radius: 28px;
+      }
+      .status-bar {
+        height: 36px;
+        background: #ffffff;
+        color: #0f2a33;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 22px;
+        flex-shrink: 0;
+        border-bottom: 1px solid #cbebf2;
+      }
+      .screen {
+        width: 100%;
+        flex: 1;
+        border: 0;
+        background: #f0fafb;
+      }
+      .home-indicator {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(7, 44, 61, 0.28);
+        pointer-events: none;
+        z-index: 12;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-bar">
+      <span class="badge" id="sizeLabel">390×844 iPhone</span>
+      <button class="btn active" onclick="go('/', this)">Home</button>
+      <button class="btn" onclick="go('/dissolved-air-flotation', this)">DAF</button>
+      <button class="btn" onclick="go('/multi-disc-screw-press', this)">Sludge Dewatering</button>
+      <button class="btn" onclick="go('/solutions', this)">Solutions</button>
+      <button class="btn" onclick="go('/services', this)">Services</button>
+      <button class="btn" onclick="go('/about', this)">About</button>
+      <button class="btn" onclick="go('/contact', this)">Contact</button>
+      <span class="divider"></span>
+      <button class="btn" onclick="toggleDevice(this)">Switch 360px</button>
+      <button class="btn" onclick="toggleTheme(this)">Light Studio</button>
+    </div>
+
+    <div id="phoneShell" class="phone-shell">
+      <div class="notch"></div>
+      <div class="screen-wrap">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span>5G · 100%</span>
+        </div>
+        <iframe
+          id="mobileFrame"
+          class="screen"
+          src="/"
+          title="Sastha Water Technology Mobile Preview"
+        ></iframe>
+      </div>
+      <div class="home-indicator"></div>
+    </div>
+
+    <script>
+      function go(path, btn) {
+        document.getElementById('mobileFrame').src = path
+        document.querySelectorAll('.top-bar .btn').forEach((b) => {
+          if (b.getAttribute('onclick')?.startsWith('go(')) b.classList.remove('active')
+        })
+        btn.classList.add('active')
+      }
+      function toggleDevice(btn) {
+        const shell = document.getElementById('phoneShell')
+        const label = document.getElementById('sizeLabel')
+        const isAndroid = shell.classList.toggle('android')
+        label.textContent = isAndroid ? '360×800 Android' : '390×844 iPhone'
+        btn.textContent = isAndroid ? 'Switch 390px' : 'Switch 360px'
+      }
+      function toggleTheme(btn) {
+        const light = document.body.classList.toggle('light-studio')
+        btn.textContent = light ? 'Dark Studio' : 'Light Studio'
+      }
+    </script>
+  </body>
+</html>

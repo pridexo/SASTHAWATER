@@ -5,14 +5,18 @@ import Hero from './components/Hero'
 import TreatmentPipeline from './components/TreatmentPipeline'
 import PageTransition from './components/PageTransition'
 import {
-  ArchitecturePillarsSection,
   ClientOrbitSection,
   CoreSystemsSection,
   FloatingWhatsApp,
   Footer,
   IntroMetricsSection,
-  NextStepsSection,
 } from './components/Sections'
+import {
+  FaqAndQuoteSection,
+  ProjectsGallerySection,
+  ServicesGridSection,
+  TestimonialsAndCertsSection,
+} from './components/HomeExtras'
 import {
   AboutPage,
   ContactPage,
@@ -22,6 +26,7 @@ import {
   SolutionsPage,
 } from './pages/SubPages'
 import ScrewPressPage from './pages/ScrewPressPage'
+import DafPage from './pages/DafPage'
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname || '/')
@@ -71,6 +76,10 @@ export default function App() {
       title = 'Sludge Dewatering Machine (SSDW Series) | Sastha Water Technology'
       desc =
         'Signature stainless-steel Sludge Dewatering Machine (SSDW 150–404): >95% bio sludge recovery, 20%+ dry solid content, low energy consumption.'
+    } else if (currentPath === '/dissolved-air-flotation') {
+      title = 'Dissolved Air Flotation (DAF) | Sastha Water Technology'
+      desc =
+        'High-rate Dissolved Air Flotation (DAF) systems for 90–99% TSS and 90–98% FOG oil & grease removal using 20–80 µm micro-bubbles.'
     } else if (currentPath === '/contact') {
       title = 'Contact & Get a Quote | Sastha Water Technology'
       desc = 'Request a water treatment proposal, plant O&M quote, or chemical supply enquiry.'
@@ -133,6 +142,9 @@ export default function App() {
     if (currentPath === '/multi-disc-screw-press') {
       return <ScrewPressPage onNavigate={navigate} />
     }
+    if (currentPath === '/dissolved-air-flotation') {
+      return <DafPage onNavigate={navigate} />
+    }
     if (currentPath === '/about') {
       return <AboutPage onNavigate={navigate} />
     }
@@ -143,21 +155,23 @@ export default function App() {
     return (
       <>
         <Hero onNavigate={navigate} />
+        <ServicesGridSection onNavigate={navigate} />
         <IntroMetricsSection />
         <ClientOrbitSection />
-        <ArchitecturePillarsSection onNavigate={navigate} />
-        <CoreSystemsSection onNavigate={navigate} />
         <TreatmentPipeline onNavigate={navigate} />
-        <NextStepsSection onNavigate={navigate} />
+        <ProjectsGallerySection />
+        <CoreSystemsSection onNavigate={navigate} />
+        <TestimonialsAndCertsSection />
+        <FaqAndQuoteSection />
       </>
     )
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7FAFD] text-[#0D192B]">
+    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
       <PageTransition phase={transitionPhase} />
       <Navbar currentPath={currentPath} onNavigate={navigate} />
-      <main className="bg-[#F7FAFD] flex-1">{renderMain()}</main>
+      <main className="bg-white flex-1">{renderMain()}</main>
       <Footer onNavigate={navigate} />
       <FloatingWhatsApp />
     </div>
